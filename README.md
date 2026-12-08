@@ -51,25 +51,3 @@ Each resource below registers `GET /api/RESOURCE`, `GET /api/RESOURCE/:id`, `POS
 | `users` | Admin | Public signup, always regular role | Admin |
 
 The collection-level DELETE endpoints permanently delete all records in their respective collections. Use individual DELETE endpoints for verification on this database.
-
-## Manual testing checklist
-
-1. Start MongoDB and run the seed and launch commands above. Open the portfolio as a visitor and check Home, About, Projects, Education, Services and Contact. Confirm the original assets render and the Users link and contact form are absent.
-2. Sign up with a disposable email, check the confirmation, and sign in. Try a wrong password first and confirm the form displays the error.
-3. As the regular user, view saved records on Projects and Education. Confirm the saved records omit submitter names and email, and the pages show no add, edit or delete actions. Visit `/users` directly and confirm access is denied.
-4. In Postman or Thunder Client, sign in as the regular user and use the returned token as a Bearer token. Verify GET returns 200 for projects and qualifications and 403 for contacts and users. Try POST on contacts, projects and qualifications, PUT and individual DELETE on each resource, and confirm 403. Use disposable IDs. With no token, check that protected reads return 401.
-5. Sign out, reload, and confirm the guest navigation returns. Sign in as `admin@portfolio.example`, reload, and confirm the admin navigation and forms remain available.
-6. As admin, add one disposable contact, project, qualification and regular user. Check each success message and list entry. Reload to confirm persistence. Edit each record and verify the new value after reload. Delete only those disposable records after capturing screenshots.
-7. Confirm the contact phone number and message persist. On the Users form, leave the password blank during an edit to keep it, then try signing in as that account. Exercise required fields, invalid email, short password and duplicate email.
-8. In MongoDB Compass, check the four collections under `PortfolioAssignment3`. Use a field projection to hide passwords and avoid including private records in screenshots.
-
-## Word screenshot checklist
-
-- Portfolio home and running frontend and Express terminals.
-- Signup confirmation, sign-in form or error, and the signed-in regular-user navigation.
-- Regular-user read-only Projects and Education views, plus the denied Users page.
-- Admin navigation and the contact, project, qualification and user forms. Capture evidence of an add, edit and delete for each resource using disposable data.
-- MongoDB Compass showing `PortfolioAssignment3` and the four collections with a sample saved record.
-- Direct API examples showing 200 for an authorized read, 401 without a JWT, and 403 for a regular-user write. Crop or redact tokens, passwords, hashes, secrets and private records.
-
-The course submission asks for a ZIP, GitHub link and Word document with screenshots. Keep `.env`, dependencies and generated build output out of the submission.
